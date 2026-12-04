@@ -4,6 +4,7 @@
     "rate_limit_max": 5,
     "openwebui_api_key": "",
     "maintenance_mode": true,
+    "maintenance_msg": "Message de maintenance",
     "api_keys": [
         "cle_secrete_1",
         "cle_secrete_2"
