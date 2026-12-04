@@ -58,7 +58,7 @@ ini_set('implicit_flush', '1');
 ob_implicit_flush(true);
 
 if (!empty($config['maintenance_mode'])) {
-    $placeholderText = "Le service est actuellement en maintenance pour amélioration. Veuillez réessayer plus tard.";
+    $placeholderText = $config['maintenance_msg'] ?? null;
 
     $words = explode(' ', $placeholderText);
 
