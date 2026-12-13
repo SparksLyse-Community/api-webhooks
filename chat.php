@@ -6,7 +6,8 @@ ignore_user_abort(false);
 
 $allowedOrigins = [
     'http://localhost:4321',
-    'https://sparkslyse-community.github.io'
+    'https://sparkslyse-community.github.io',
+    'https://sparkslyse.tech'
 ];
 
 if (isset($_SERVER['HTTP_ORIGIN'])) {
