@@ -48,10 +48,12 @@ $completion = $_POST['completion'] ?? '0/0 (0%)';
 $loss       = $_POST['loss'] ?? '1000000';
 $tps        = $_POST['tps'] ?? '0 tokens/s';
 $eta        = $_POST['eta'] ?? '0 h';
+$sample     = $_POST['sample'] ?? '';
 
 $message_param = $_POST['message_url'] ?? $_POST['message_id'] ?? null;
 
 $data_file = __DIR__ . '/status.json';
+$sample_txt = __DIR__ . '/sample.txt'
 $title = "{$type} (Epoch {$epoch})";
 $now_timestamp = time();
 
@@ -92,6 +94,10 @@ if (mb_stripos($title, 'Demarrage') !== false) {
 }
 
 file_put_contents($data_file, json_encode($records, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+
+if ($sample !== '') {
+    file_put_contents($sample_txt, $sample, LOCK_EX)
+}
 
 function compress_history(array $records, int $interval_seconds = 30): array {
     if (empty($records)) return [];
