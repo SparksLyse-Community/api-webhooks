@@ -8,7 +8,7 @@
     </IfModule>
 </FilesMatch>
 <IfModule mod_headers.c>
-    <Files "status.json">
+    <Files "^(status\.json|sample.txt)$">
         Header set Access-Control-Allow-Origin "*"
         Header set Access-Control-Allow-Methods "GET"
         Header set Access-Control-Allow-Headers "Content-Type, Authorization"
