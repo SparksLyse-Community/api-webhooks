@@ -12,7 +12,7 @@
         Header set Access-Control-Allow-Origin "*"
         Header set Access-Control-Allow-Methods "GET"
         Header set Access-Control-Allow-Headers "Content-Type, Authorization"
-    </Files>
+    </FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
     SetEnvIfNoCase Request_URI "\.php$" no-gzip dont-vary
