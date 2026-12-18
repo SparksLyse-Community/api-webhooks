@@ -50,17 +50,17 @@ $tps        = $_POST['tps'] ?? '0 tokens/s';
 $eta        = $_POST['eta'] ?? '0 h';
 $sample     = $_POST['sample'] ?? '';
 
-if ($sample !== '') {
-    file_put_contents($sample_txt, $sample, LOCK_EX);
-    exit;
-}
-
 $message_param = $_POST['message_url'] ?? $_POST['message_id'] ?? null;
 
 $data_file = __DIR__ . '/status.json';
 $sample_txt = __DIR__ . '/sample.txt';
 $title = "{$type} (Epoch {$epoch})";
 $now_timestamp = time();
+
+if ($sample !== '') {
+    file_put_contents($sample_txt, $sample, LOCK_EX);
+    exit;
+}
 
 $clean_loss = (float) preg_replace('/[^0-9.]/', '', $loss);
 
