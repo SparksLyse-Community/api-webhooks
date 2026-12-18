@@ -138,7 +138,7 @@ if (!$apiKey) {
 }
 
 $payload = json_encode([
-    'model' => 'lyse.sparkslyse-320m',
+    'model' => 'sparkslyse.lyse',
     'messages' => $messages,
     'stream' => true,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
